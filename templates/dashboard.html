@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IDS Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f8f8;
+        }
+        .attack {
+            color: red;
+            font-weight: bold;
+        }
+        .no-attack {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>IDS Statistics</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Total Packets</th>
+                <th>TCP</th>
+                <th>UDP</th>
+                <th>ICMP</th>
+                <th>Avg Size</th>
+                <th>Unique Sources</th>
+                <th>Attack Type</th>
+                <th>Is Attack</th>
+                <th>Source IPs</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.start_time }}</td>
+                <td>{{ row.end_time }}</td>
+                <td>{{ row.total_packets }}</td>
+                <td>{{ row.tcp_packets }}</td>
+                <td>{{ row.udp_packets }}</td>
+                <td>{{ row.icmp_packets }}</td>
+                <td>{{ row.avg_packet_size }}</td>
+                <td>{{ row.unique_sources }}</td>
+                <td class="{% if row.is_attack %}attack{% else %}no-attack{% endif %}">
+                    {{ row.attack_type }}
+                </td>
+                <td class="{% if row.is_attack %}attack{% else %}no-attack{% endif %}">
+                    {{ row.is_attack }}
+                </td>
+                <td>{{ row.src_ips }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
